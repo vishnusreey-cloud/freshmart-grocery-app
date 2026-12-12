@@ -1,0 +1,506 @@
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+.about-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f8faf6;
+  color: #303b30;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.about-page * {
+  box-sizing: border-box;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.about-hero {
+  width: 88%;
+  min-height: 350px;
+  margin: 25px auto;
+  padding: 50px 7%;
+  display: flex;
+  align-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(18, 65, 30, 0.94),
+      rgba(18, 65, 30, 0.2)
+    ),
+    url("https://images.unsplash.com/photo-1542838132-92c53300491e?w=1400")
+    center/cover no-repeat;
+}
+
+.about-hero-content {
+  max-width: 550px;
+  color: white;
+}
+
+.about-tag {
+  color: #d5efc4;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.about-hero h1 {
+  font-size: clamp(35px, 5vw, 52px);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.about-hero p {
+  max-width: 450px;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.about-hero-btn {
+  display: inline-block;
+  background: white;
+  color: #26783a;
+  padding: 13px 23px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.about-hero-btn:hover {
+  background: #e3f2dc;
+  transform: translateY(-3px);
+}
+
+/* =================================
+   WHO WE ARE
+================================= */
+
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+  padding: 65px 8%;
+}
+
+.about-story-image {
+  width: 100%;
+  height: 350px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.about-story-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-story-content {
+  max-width: 550px;
+}
+
+.about-label {
+  color: #80a84d;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.about-story-content h2,
+.about-values-content h2 {
+  color: #2d4930;
+  font-size: 32px;
+  margin: 12px 0 20px;
+}
+
+.about-story-content p {
+  color: #777f73;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+/* =================================
+   MISSION AND VISION
+================================= */
+
+.about-purpose {
+  padding: 20px 8% 65px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.about-purpose-card {
+  background: white;
+  border: 1px solid #e4eddf;
+  border-radius: 13px;
+  padding: 30px;
+  transition: 0.3s;
+}
+
+.about-purpose-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(41, 91, 43, 0.08);
+}
+
+.about-purpose-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.about-purpose-card h3 {
+  color: #347e3c;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.about-purpose-card p {
+  color: #7a8376;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =================================
+   WHY CHOOSE FRESHMART
+================================= */
+
+.about-why {
+  padding: 65px 6%;
+  background: #edf5e9;
+}
+
+.about-section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.about-section-heading h2 {
+  font-size: 32px;
+  color: #2d4930;
+  margin: 12px 0;
+}
+
+.about-section-heading p {
+  color: #7a8376;
+  font-size: 14px;
+}
+
+.about-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.about-feature-card {
+  background: white;
+  padding: 27px 20px;
+  border-radius: 12px;
+  border: 1px solid #e2ebdd;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(41, 91, 43, 0.08);
+}
+
+.about-feature-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.about-feature-card h3 {
+  color: #347e3c;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.about-feature-card p {
+  color: #828a7d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =================================
+   CORE VALUES
+================================= */
+
+.about-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+  padding: 75px 8%;
+}
+
+.about-values-content {
+  width: 100%;
+  max-width: 550px;
+  text-align: left;
+}
+
+.about-values-content h2 {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.about-value-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 16px;
+  margin: 25px 0;
+  text-align: left;
+}
+
+.about-value-item > span {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e1f1d9;
+  color: #347e3c;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+.about-value-item div {
+  flex: 1;
+  text-align: left;
+}
+
+.about-value-item h3 {
+  color: #347e3c;
+  font-size: 17px;
+  margin: 3px 0 8px;
+}
+
+.about-value-item p {
+  color: #858b81;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.about-values-image {
+  width: 100%;
+  height: 380px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.about-values-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =================================
+   BOTTOM CALL TO ACTION
+================================= */
+
+.about-page .about-cta {
+  width: 88%;
+  margin: 40px auto 0;
+  padding: 65px 25px;
+  background: #28783a;
+  color: white;
+  border-radius: 16px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.about-page .about-cta h2 {
+  color: white;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.about-page .about-cta p {
+  color: #edf7e9;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.about-page .about-cta .about-cta-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 28px;
+  background: white;
+  color: #28783a;
+  border: 2px solid white;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.about-page .about-cta .about-cta-btn:hover {
+  background: #e6f2df;
+  border-color: #e6f2df;
+  transform: translateY(-3px);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.about-page .about-footer {
+  width: 100%;
+  margin-top: 50px;
+  padding: 40px 20px 25px;
+  background: #eaf3e5;
+  color: #687c62;
+  text-align: center;
+  border-top: 1px solid #dce9d5;
+}
+
+.about-page .about-footer h2 {
+  color: #26783a;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.about-page .about-footer h2 span {
+  color: #8ebd48;
+}
+
+.about-page .about-footer p {
+  color: #657b60;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.about-page .about-footer small {
+  display: block;
+  color: #84917e;
+  font-size: 12px;
+  padding-top: 15px;
+  border-top: 1px solid #d5e2ce;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+  .about-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-story,
+  .about-values {
+    gap: 30px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 650px) {
+
+  .about-hero {
+    width: 92%;
+    min-height: 290px;
+    padding: 30px 7%;
+  }
+
+  .about-hero h1 {
+    font-size: 35px;
+  }
+
+  .about-story,
+  .about-values {
+    grid-template-columns: 1fr;
+    padding: 45px 5%;
+    gap: 25px;
+  }
+
+  .about-story-image,
+  .about-values-image {
+    height: 260px;
+  }
+
+  .about-story-content h2,
+  .about-values-content h2,
+  .about-section-heading h2 {
+    font-size: 26px;
+  }
+
+  .about-purpose {
+    grid-template-columns: 1fr;
+    padding: 10px 5% 45px;
+  }
+
+  .about-why {
+    padding: 45px 5%;
+  }
+
+  .about-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .about-feature-card {
+    padding: 20px 12px;
+  }
+
+  .about-page .about-cta {
+    width: 92%;
+    padding: 40px 18px;
+  }
+
+  .about-page .about-cta h2 {
+    font-size: 24px;
+  }
+
+  .about-page .about-cta p {
+    font-size: 13px;
+  }
+
+  .about-page .about-footer {
+    padding: 30px 15px 20px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 370px) {
+
+  .about-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero h1 {
+    font-size: 29px;
+  }
+}

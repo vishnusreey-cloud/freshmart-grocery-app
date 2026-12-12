@@ -1,0 +1,274 @@
+
+/* ==================================================
+   GLOBAL STYLES
+================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #30372e;
+}
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ==================================================
+   NAVIGATION BAR
+================================================== */
+
+.navbar {
+  width: 100%;
+  min-height: 90px;
+  background: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 6%;
+  gap: 25px;
+
+  box-shadow: 0 3px 18px rgba(40, 80, 30, 0.08);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  border-bottom: 1px solid #edf2e9;
+}
+
+/* ==================================================
+   COMPANY LOGO
+================================================== */
+
+.company-logo {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.company-logo h1 {
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: -1.8px;
+  color: #315d24;
+  line-height: 1;
+}
+
+.company-logo h1 span {
+  color: #79b83f;
+}
+
+.company-logo p {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #829078;
+  margin-top: 7px;
+  text-align: center;
+}
+
+/* ==================================================
+   NAVIGATION MENU
+================================================== */
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* ==================================================
+   NAVIGATION LINKS
+================================================== */
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 16px;
+
+  text-decoration: none;
+  color: #424a3e;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  border-radius: 7px;
+  white-space: nowrap;
+
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+  background: #eff7e9;
+  color: #548d2c;
+  transform: translateY(-2px);
+}
+
+/* ==================================================
+   NAVIGATION ICONS
+================================================== */
+
+.nav-icon {
+  font-size: 19px;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover .nav-icon {
+  transform: scale(1.12);
+}
+
+/* ==================================================
+   CART COUNT
+================================================== */
+
+.cart-count {
+  min-width: 21px;
+  height: 21px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #69a82f;
+  color: #ffffff;
+
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px;
+}
+
+/* ==================================================
+   MAIN CONTENT
+================================================== */
+
+.main-content {
+  width: 100%;
+  min-height: 80vh;
+}
+
+/* ==================================================
+   TABLET RESPONSIVENESS
+================================================== */
+
+@media (max-width: 1000px) {
+
+  .navbar {
+    padding: 14px 3%;
+    gap: 12px;
+  }
+
+  .company-logo h1 {
+    font-size: 29px;
+  }
+
+  .nav-menu {
+    gap: 4px;
+  }
+
+  .nav-link {
+    padding: 11px 9px;
+    font-size: 12px;
+  }
+
+  .nav-icon {
+    font-size: 16px;
+  }
+}
+
+/* ==================================================
+   MOBILE RESPONSIVENESS
+================================================== */
+
+@media (max-width: 650px) {
+
+  .navbar {
+    flex-direction: column;
+    padding: 16px 10px;
+    gap: 15px;
+  }
+
+  .company-logo h1 {
+    font-size: 32px;
+  }
+
+  .nav-menu {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .nav-link {
+    padding: 10px 11px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .nav-icon {
+    font-size: 15px;
+  }
+}
+
+/* ==================================================
+   SMALL MOBILE
+================================================== */
+
+@media (max-width: 380px) {
+
+  .navbar {
+    padding: 14px 6px;
+  }
+
+  .company-logo h1 {
+    font-size: 28px;
+  }
+
+  .nav-menu {
+    gap: 3px;
+  }
+
+  .nav-link {
+    padding: 9px 7px;
+    font-size: 10px;
+    gap: 4px;
+  }
+
+  .nav-icon {
+    font-size: 13px;
+  }
+
+  .cart-count {
+    min-width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+}
+
+/* ==================================================
+   ACCESSIBILITY
+================================================== */
+
+.nav-link:focus-visible {
+  outline: 3px solid rgba(105, 168, 47, 0.35);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link,
+  .nav-icon {
+    transition: none;
+  }
+}
