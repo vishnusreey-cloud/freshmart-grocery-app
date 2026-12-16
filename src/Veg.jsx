@@ -48,24 +48,13 @@ function Veg() {
         theme="light"
       />
 
-      <section className="veg-hero">
-        <div className="veg-heading">
-          <span className="veg-eyebrow">FRESH FROM THE FARM</span>
-          <h1 className="veg-title">Fresh Vegetables</h1>
-          <p className="veg-subtitle">
-            Healthy choices, fresh flavours and farm-fresh goodness
-            delivered straight to your doorstep.
-          </p>
-        </div>
-      </section>
 
       <section className="veg-products">
         <div className="veg-section-heading">
           <div>
-            <h2>Shop Vegetables</h2>
-            <p>Pick your favourites for today's meals.</p>
+           
           </div>
-          <span className="veg-count">{vegetables.length} Products</span>
+        
         </div>
 
         <div className="veg-grid">

@@ -74,7 +74,7 @@ function App() {
             <Route path="/aboutus" element={<AboutUs />} />
             <Route path="/cart" element={<Cart />} />
           </Routes>
-
+        
         </main>
 
       </div>
@@ -82,5 +82,6 @@ function App() {
     </BrowserRouter>
   );
 }
+
 
 export default App;

@@ -2,10 +2,16 @@
 import React, { useState } from "react";
 import "./Nonveg.css";
 
+import { useDispatch } from "react-redux";
+import { addToCart } from "./CartSlice";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+
 function NonVeg() {
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All");
-  const [cart, setCart] = useState([]);
+ 
+  const dispatch = useDispatch();
 
   const products = [
     {
@@ -105,147 +111,29 @@ function NonVeg() {
       image: "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=500"
     }
   ];
-
-  const categories = [
-    "All",
-    "Chicken",
-    "Fish",
-    "Mutton",
-    "Seafood"
-  ];
-
-  const filteredProducts = products.filter((product) => {
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(search.toLowerCase());
-
-    const matchesCategory =
-      category === "All" || product.category === category;
-
-    return matchesSearch && matchesCategory;
-  });
-
-  const addToCart = (product) => {
-    setCart((oldCart) => {
-      const existing = oldCart.find(
-        (item) => item.id === product.id
-      );
-
-      if (existing) {
-        return oldCart.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-
-      return [...oldCart, { ...product, quantity: 1 }];
-    });
+const handleAddToCart = (item) => {
+    dispatch(addToCart(item));
+    toast.success(`${item.name} added to cart!`);
   };
 
-  const cartCount = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  const filteredProducts = products.filter((product) => {
+  return product.name.toLowerCase().includes(search.toLowerCase());
+});
 
   return (
     <div className="nonveg-page">
+    <ToastContainer
+        position="top-right"
+        autoClose={2000}
+        theme="light"
+      />
 
-      {/* HEADER */}
-      <header className="nonveg-header">
-
-        <div className="nonveg-brand">
-          Fresh<span>Mart</span>
-          <small>Freshness in every basket</small>
-        </div>
-
-        <div className="nonveg-search">
-          <span>⌕</span>
-          <input
-            type="text"
-            placeholder="Search chicken, fish, mutton..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-
-        <div className="nonveg-cart">
-          🛒 <span>My Cart</span>
-          <b>{cartCount}</b>
-        </div>
-
-      </header>
-
-      {/* HERO BANNER */}
-      <section className="nonveg-hero">
-
-        <div className="nonveg-hero-content">
-          <span className="nonveg-tag">
-            FRESHNESS YOU CAN TRUST
-          </span>
-
-          <h1>
-            Fresh Meat.<br />
-            Quality Every Day.
-          </h1>
-
-          <p>
-            Discover fresh chicken, fish, mutton and seafood
-            carefully selected for your kitchen.
-          </p>
-
-          <button
-            onClick={() =>
-              document.getElementById("nonveg-products")
-                .scrollIntoView({ behavior: "smooth" })
-            }
-          >
-            Explore Products →
-          </button>
-        </div>
-
-      </section>
-
-      {/* BENEFITS */}
-      <section className="nonveg-benefits">
-        <div>🥩 <span>Quality Selection</span></div>
-        <div>❄️ <span>Properly Chilled</span></div>
-        <div>🚚 <span>Home Delivery</span></div>
-      </section>
-
-      {/* PRODUCTS */}
       <main className="nonveg-main" id="nonveg-products">
 
         <div className="nonveg-section-heading">
-
-          <div>
-            <span>FRESH PICKS FOR YOU</span>
-            <h2>Explore Non-Veg</h2>
-            <p>
-              Fresh selection for delicious everyday meals.
-            </p>
-          </div>
-
-          <div className="nonveg-count">
-            {filteredProducts.length} Products
-          </div>
-
         </div>
 
-        {/* CATEGORY FILTERS */}
-        <div className="nonveg-filters">
-
-          {categories.map((item) => (
-            <button
-              key={item}
-              className={category === item ? "selected" : ""}
-              onClick={() => setCategory(item)}
-            >
-              {item}
-            </button>
-          ))}
-
-        </div>
+      
 
         {/* PRODUCT GRID */}
         <div className="nonveg-grid">
@@ -284,8 +172,8 @@ function NonVeg() {
                     ₹{product.price}
                   </div>
 
-                  <button onClick={() => addToCart(product)}>
-                    + ADD
+                  <button onClick={() => handleAddToCart(product)}>
+                      Add+
                   </button>
 
                 </div>
@@ -306,7 +194,6 @@ function NonVeg() {
 
       </main>
 
-      {/* FOOTER */}
       <footer className="nonveg-footer">
         <h2>Fresh<span>Mart</span></h2>
         <p>Good food makes every meal special.</p>
