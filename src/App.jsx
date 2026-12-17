@@ -10,6 +10,7 @@ import Cart from "./Cart";
 
 import { useSelector } from "react-redux";
 import "./App.css";
+import Desserts from "./Desserts";
 
 function App() {
 
@@ -49,6 +50,11 @@ function App() {
               <span>Non-Veg</span>
             </Link>
 
+            <Link to="/desserts" className="nav-link">
+              <span className="nav-icon">🍨</span>
+              <span>Desserts</span>
+            </Link>
+
             <Link to="/aboutus" className="nav-link">
               <span className="nav-icon">ℹ️</span>
               <span>About Us</span>
@@ -62,7 +68,7 @@ function App() {
 
           </div>
         </nav>
-
+        
         {/* Page Content */}
         <main className="main-content">
 
@@ -73,6 +79,7 @@ function App() {
             <Route path="/nonveg" element={<NonVeg />} />
             <Route path="/aboutus" element={<AboutUs />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/desserts" element={<Desserts />} />
           </Routes>
         
         </main>
